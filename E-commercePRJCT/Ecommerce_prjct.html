@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+     <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="/resources/demos/style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.js"></script>
+    <title>Document</title>
+</head>
+<style>
+    body{
+        background-color: rgb(232,232,232,1);
+    }
+
+    .item{
+        width:90px;
+        background-size: cover;
+        height: 140px;
+        display: inline-block;
+    }
+
+    .item_box{
+        height: 450px;
+    }
+
+    .item_name{
+      font-size: 14px;
+    }
+
+    .slider
+     {
+       height: 280px;
+       width: 100%;
+       position: relative;
+       overflow-x: scroll;
+       overflow-y: hidden;
+     }
+
+     .slider::-webkit-scrollbar {
+  display: none;
+}
+
+.slider .slide {
+  display: flex;
+  position: absolute;
+  height: 280px;
+  left: 0;
+  transition: 0.3s left ease-in-out;
+  background-color: white;
+}
+
+.slider .item {
+
+  height: 170px;
+  width: 140px;
+  margin: 20px 0px 0px 10px;
+  aspect-ratio: 3/2;
+  object-fit: contain;
+  
+}
+
+.slider .item:last-child {
+  margin-right: 10px;
+}
+
+.ctrl-btn {
+  padding: 20px 20px;
+  min-width: 50px;
+  background: #fff;
+  border: none;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+
+  position: absolute;
+  top: 50%;
+  margin-top: -27.5px;
+}
+
+.ctrl-btn.pro-prev {
+  left: 0;
+}
+
+.ctrl-btn.pro-next {
+  right: 0;
+}
+
+.checked{
+  color: rgb(230, 183, 32);
+}
+
+.off{
+  font-size: 20px;
+  line-height: 25px;
+}
+
+.price{
+  font-size:20px;
+  line-height: 25px;
+}
+
+.offer{
+  width: 200px;
+  text-align: start;
+  font-size:18px;
+  margin: 0px 0px 0px 5px;
+}
+
+#time{
+ font-size: 16px;
+ color: red;
+}
+
+#time2{
+ font-size: 16px;
+ color: red;
+}
+
+#time3{
+ font-size: 16px;
+ color: red;
+}
+
+#time4{
+ font-size: 16px;
+ color: red;
+}
+
+#time5{
+ font-size: 16px;
+ color: red;
+}
+
+.footer_list{
+  color:white;
+  font-size:14px;
+  list-style-type: none;
+}
+
+.footer_txt{
+ color: white;
+text-decoration: none;}
+
+</style>
+
+<body>
+  <div class="container-fluid" style="background-image: url();">
+
+    <nav class="navbar navbar-expand-lg bg-dark">
+        <div class="container-fluid ">
+          <a class="navbar-brand ms-2" href="#"><h3 class="text" style="color: #fff;"><b>Amazon</b></h3></a>
+          <button class="navbar-toggler" type="button" style="color: white;" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent" style="color: hite;">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active text-light" aria-current="page" href="#">Home</a>
+              </li>
+               <li class="nav-item  dropdown">
+                <a class="nav-link drop  active dropdown-toggle text-light" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Item
+                </a>
+                <ul class="dropdown-menu bg-secondary-subtle">
+                  <li><a class="dropdown-item text-black" href="#"><u>Clothes</u></a></li>
+                  <li><a class="dropdown-item text-black" href="#"><u>Mobile</u></a></li>
+                  <li><a class="dropdown-item text-black" href="#"><u>Electronics</u></a></li>
+                </ul>
+              </li>
+             
+              <li class="nav-item">
+                <a class="nav-link  active text-light" href="#">Today's Deals</a>
+              </li>
+               <form class="d-flex" role="search">
+              <input class="form-control me-2" type="search" id="hlww" placeholder="Search" aria-label="Search" style="width:350px;">
+              <button class="btn btn-outline-warning" type="submit">Search</button>
+            </form>
+             </ul>
+              <a class="btn Form btn-outline-warning float-end" href="SignInForm.html" target="_blank" type="submit">Sign In</a>
+            
+           
+          </div>
+        </div>
+      </nav>
+
+      <div id="carouselExampleRide" class="carousel slide" data-bs-ride="true" style="height: 400px; position: relative; z-index: 100;">
+        <div class="carousel-inner" style="height: 400px;">
+          <div class="carousel-item active" style="height: 400px;">
+            <img src="bnr1.jpg" class="d-block w-100" alt="...">
+          </div>
+          <div class="carousel-item" style="height: 400px;">
+            <img src="bnr2.jpg" class="d-block w-100" alt="...">
+          </div>
+          <div class="carousel-item" style="height: 400px;">
+            <img src="bnr3.jpg" class="d-block w-100" alt="...">
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleRide" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleRide" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+
+      <div class="container-fluid mt-2">
+        <div class="row mt-2">
+         <div class="col text-center" style="width: 16rem; height: 19rem;">
+           <div class="item_box  rounded-0 card ">
+             <h5 class="card_title mt-1">Revamp your home in style</h5>
+                  <div class="row ms-2 me-2 mt-1 text-center " style="width: 18rem; height: 10rem;">
+                    <div class="item m-2 col ">
+                      <img src="img1.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start" >Cushions Covers,bedseets & more</p></div>
+                    </div>
+                
+                    <div class="item m-2 col ">
+                      <img src="img2.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start" >Home Storage</p></div>
+                    </div>
+                  </div>
+
+                  <div class="row ms-2 me-2 mt-1 text-center " style="width: 18rem; height: 10rem;">
+                    <div class="item m-2 col ">
+                      <img src="img3.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start" >Lighting Solutions</p></div>
+                    </div>
+                
+                    <div class="item m-2 col ">
+                      <img src="img4.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start" >Figurines, Wases and more</p></div>
+                    </div>
+                  </div>
+                  <a class="more mt-4" href="#">See More</a>
+
+                </div>
+            </div>
+
+            <div class="col text-center" style="width: 16rem;">
+                <div class="item_box  rounded-0 card">
+                  <h5 class="card_title mt-1">Starting ₹149 | Headphones</h5>
+                  <div class="row ms-2 me-2 mt-1  text-center " style="width: 18rem; height: 10rem;">
+                    <div class="item m-2 col ">
+                      <img src="img5.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start" >Starting ₹249 | boAt</p></div>
+                    </div>
+                
+                    <div class="item m-2 col ">
+                      <img src="img6.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start" >Starting ₹249 | boult</p></div>
+                    </div>
+                  </div>
+
+                  <div class="row ms-2 me-2 mt-1 text-center " style="width: 18rem; height: 10rem;">
+                    <div class="item m-2 col ">
+                      <img src="img7.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start" >Starting ₹249 | Noise</p></div>
+                    </div>
+                
+                    <div class="item m-2 col ">
+                      <img src="img8.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start" >Starting ₹249 | Zebronics</p></div>
+                    </div>
+                  </div>
+                  <a class="more mt-4" href="#">See More</a>
+
+                </div>
+            </div>
+
+            <div class="col text-center" style="width: 16rem;">
+                <div class="item_box  rounded-0 card">
+                  <h5 class="card_title mt-1">Appliances for your home | Up to 55% off</h5>
+                  <div class="row ms-2 me-2 text-center " style= "width: 18rem; height: 10rem;">
+                    <div class="item m-2 col ">
+                      <img src="img9.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start" >Air Conditioners</p></div>
+                    </div>
+                
+                    <div class="item m-2 col ">
+                      <img src="img10.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start">Refrigerators</p></div>
+                    </div>
+                  </div>
+
+                  <div class="row ms-2 me-2 mt-1 text-center " style="width: 18rem; height: 10rem;">
+                    <div class="item m-2 col ">
+                      <img src="img11.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start" >Microwaves</p></div>
+                    </div>
+                
+                    <div class="item m-2 col ">
+                      <img src="img12.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start" >Washing Machines</p></div>
+                    </div>
+                  </div>
+                  <a class="more mt-4" href="#">See More</a>
+
+                </div>
+            </div>
+
+            <div class="col text-center" style="width: 16rem;">
+                <div class="item_box  rounded-0 card">
+                  <h5 class="card_title mt-1">Automotive essentials | Up to 60% off</h5>
+                  <div class="row ms-2 me-2 text-center " style="width: 18rem; height: 10rem;">
+                    <div class="item m-2 col ">
+                      <img src="img13.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start" >Cleaning Accessories</p></div>
+                    </div>
+                
+                    <div class="item m-2 col ">
+                      <img src="img14.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start" >Tttyre & rim care</p></div>
+                    </div>
+                  </div>
+
+                  <div class="row ms-2 me-2 mt-1 text-center " style="width: 18rem; height: 10rem;">
+                    <div class="item m-2 col ">
+                      <img src="img15.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start" >Helmets</p></div>
+                    </div>
+                
+                    <div class="item m-2 col ">
+                      <img src="img16.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                      <div><p class="item_name text-start" >Vaccum Cleaner</p></div>
+                    </div>
+                  </div>
+                  <a class="more mt-4" href="#">See More</a>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row mt-4">
+            <div class="col text-center" style="width: 16rem; height: 19rem;">
+              <div class="item_box  rounded-0 card ">
+                <h5 class="card_title mt-1">Starting ₹199 | Amazon Brands & more</h5>
+                <div class="row ms-2 me-2 text-center " style="width: 18rem; height: 10rem;">
+                  <div class="item m-2 col ">
+                    <img src="img17.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                    <div><p class="item_name text-start" >Upto 60% off | Home Decor</p></div>
+                  </div>
+              
+                  <div class="item m-2 col ">
+                    <img src="img18.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                    <div><p class="item_name text-start" >Upto 60% off | Bedsheets</p></div>
+                  </div>
+                </div>
+
+                <div class="row ms-2 me-2 mt-1 text-center " style="width: 18rem; height: 10rem;">
+                  <div class="item m-2 col ">
+                    <img src="img19.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                    <div><p class="item_name text-start" >Upto 60% off | Curtainns</p></div>
+                  </div>
+              
+                  <div class="item m-2 col ">
+                    <img src="img20.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                    <div><p class="item_name text-start" >Upto 60% off | Ironing board or more</p></div>
+                  </div>
+                </div>
+                <a class="more mt-4" href="#">See More</a>
+
+                   </div>
+               </div>
+   
+               <div class="col text-center" style="width: 16rem;">
+                   <div class="item_box  rounded-0 card">
+                    <h5 class="card_title mt-1">Up to 60% off | Styles for women</h5>
+                    <div class="row ms-2 me-2 mt-4 text-center " style="width: 18rem; height: 10rem;">
+                      <div class="item m-2 col ">
+                        <img src="img21.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                        <div><p class="item_name text-start">Dresses</p></div>
+                      </div>
+                  
+                      <div class="item m-2 col ">
+                        <img src="img22.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                        <div><p class="item_name text-start">Shoes</p></div>
+                      </div>
+                    </div>
+  
+                    <div class="row ms-2 me-2 mt-1 text-center " style="width: 18rem; height: 10rem;">
+                      <div class="item m-2 col ">
+                        <img src="img23.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                        <div><p class="item_name text-start" >Necklace</p></div>
+                      </div>
+                  
+                      <div class="item m-2 col ">
+                        <img src="img24.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                        <div><p class="item_name text-start">Watch</p></div>
+                      </div>
+                    </div>
+                    <a class="more mt-4" href="#">See More</a>
+
+                   </div>
+               </div>
+   
+               <div class="col text-center" style="width: 16rem;">
+                   <div class="item_box  rounded-0 card">
+                    <h5 class="card_title mt-1">Min. 40% off | Fun toys & games | Amazon brands</h5>
+                    <div class="row ms-2 me-2 text-center " style="width: 18rem; height: 10rem;">
+                      <div class="item m-2 col ">
+                        <img src="img25.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                        <div><p class="item_name text-start" >Min 40% off | soft toys</p></div>
+                      </div>
+                  
+                      <div class="item m-2 col ">
+                        <img src="img26.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                        <div><p class="item_name text-start" >Min 40% off | ride ones</p></div>
+                      </div>
+                    </div>
+  
+                    <div class="row ms-2 me-2 mt-1 text-center " style="width: 18rem; height: 10rem;">
+                      <div class="item m-2 col ">
+                        <img src="img27.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                        <div><p class="item_name text-start">Min 40% off | outdoor games</p></div>
+                      </div>
+                  
+                      <div class="item m-2 col ">
+                        <img src="img28.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                        <div><p class="item_name text-start" >Min 40% off | outdoor games</p></div>
+                      </div>
+                    </div>
+                    <a class="more mt-4" href="#">See More</a>
+
+                   </div>
+               </div>
+   
+               <div class="col text-center" style="width: 16rem;">
+                   <div class="item_box  rounded-0 card">
+                    <h5 class="card_title mt-1">Min. 40% off | Baby care & toys | Amazon brands</h5>
+                    <div class="row ms-2 me-2 text-center " style="width: 18rem; height: 10rem;">
+                      <div class="item m-2 col ">
+                        <img src="img25.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                        <div><p class="item_name text-start">Min 40% off | soft toys</p></div>
+                      </div>
+                  
+                      <div class="item m-2 col ">
+                        <img src="img26.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                        <div><p class="item_name text-start" >Min 40% off | ride ones</p></div>
+                      </div>
+                    </div>
+  
+                    <div class="row ms-2 me-2 mt-1 text-center " style="width: 18rem; height: 10rem;">
+                      <div class="item m-2 col ">
+                        <img src="img27.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                        <div><p class="item_name text-start">Min 40% off | outdoor games</p></div>
+                      </div>
+                  
+                      <div class="item m-2 col ">
+                        <img src="img28.jpg" class="item_img mt-3" height="70px" width="100px" alt="">
+                        <div><p class="item_name text-start" >Min 40% off | outdoor games</p></div>
+                      </div>
+                    </div>
+                    <a class="more mt-4" href="#">See More</a>
+
+                   </div>
+               </div>
+   
+           </div>
+
+      </div>
+
+      <div class="container-fluid mt-4">
+        
+      <div class="slider bg-light" id="slider">
+        <h5 class="slide_txt p-2">Min. 50% off | Water Bottles| Amazon Brands & more</h5>
+
+        <div class="slide" id="slide">
+          <img class="item" src="img29.jpg">
+          <img class="item" src="img44.jpg">
+          <img class="item" src="img31.jpg" >
+          <img class="item" src="img32.jpg" >
+          <img class="item" src="img33.jpg" >
+          <img class="item" src="img41.jpg">
+          <img class="item" src="img35.jpg" >
+          <img class="item" src="img36.jpg" >
+          <img class="item" src="img37.jpg">
+          <img class="item" src="img38.jpg">
+          <img class="item" src="img39.jpg">
+          <img class="item" src="img40.jpg">
+          <img class="item" src="img41.jpg">
+          
+        </div>
+        <button class="ctrl-btn pro-prev">Prev</button>
+        <button class="ctrl-btn pro-next">Next</button>
+      </div>
+    </div>
+
+    
+    <div class="container-fluid text-center mt-4">
+    <div class="row ">
+      
+      <div class="col bg-light m-2"  style="width: 17rem;">
+        <div class="card border-0 m-1 rounded-0" style="width: 18rem;"><h5 class="card_title mt-2">Up to 75% off | Wall arts, painting, decor & more </h5>
+         <img src="img46.jpg" alt="">
+         <div class="card-body">
+          <a class="card-text m-3 text-primary" href="#">See More</a>
+         </div>
+        </div>
+      </div>
+
+      <div class="col bg-light  m-2"  style="width: 17rem;">
+        <div class="card border-0 m-1 rounded-0" style="width: 18rem;"><h5 class="card_title mt-2">Up to 75% off | Wall arts, painting, decor & more </h5>
+         <img src="img47.jpg" height="230px" style="object-fit: contain;" alt="">
+         <div class="card-body">
+          <a class="card-text m-3 text-primary" href="#">See More</a>       
+          </div>
+        </div>
+      </div>
+
+      <div class="col bg-light m-2"  style="width: 17rem;">
+        <div class="card border-0 m-1 rounded-0" style="width: 18rem;"><h5 class="card_title mt-2">Up to 75% off | Wall arts, painting, decor & more </h5>
+         <img src="img48.jpg" height="230px" style="object-fit: contain;" alt="">
+         <div class="card-body">
+          <a class="card-text m-3 text-primary" href="#">See More</a>
+                 </div>
+        </div>
+      </div>
+
+      <div class="col bg-light m-2"  style="width: 17rem;">
+        <div class="card border-0 m-1 rounded-0" style="width: 18rem;"><h5 class="card_title mt-2">Up to 75% off | Wall arts, painting, decor & more </h5>
+         <img src="img49.jpg" height="230px" style="object-fit: contain;" alt="">
+         <div class="card-body">
+          <a class="card-text m-3 text-primary" href="#">See More</a>  
+           </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="container-fluid text-center mt-2">
+    <div class="row mx-auto" style="background-color: white;">
+      
+      <div class="col m-2"  style="width: 12rem;">
+        <div class="card  border-0 m-1 rounded-0" style="width: 13rem; ">
+         <img src="img50.jpg" height="170px" width="200px" alt="">
+         <div class="card-body text-start">
+          <a class="card-text mt-1" style="text-decoration: none; color: #0f57f3;" href="#">Wooum Stationary Holder, Accessories Pouch for Stationary & Cosmetics ...</a>
+          <div class="rating">
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star"></span>
+            <span class="fa fa-star"></span>
+          </div>
+           <div class="offer">Ends in: <in:P id="time"></in:P></div>
+          <div class="rate d-flex" style="height: 30px;">
+            <p class="off mt-1">-76% </p>
+            <p class=" ms-2 mt-1 price">₹168</p>
+          </div>
+          <p class="price2">List Price: <strike>₹699</strike></p>
+          
+         </div>
+        </div>
+      </div>
+
+      <div class="col  m-2"  style="width: 12rem;  background-color: white;">
+        <div class="card border-0 m-1 rounded-0" style="width: 13rem; background-color: white;">
+         <img src="img51.jpg" height="165px" style="object-fit: contain;" alt="">
+         <div class="card-body text-start">     
+             <a class="card-text mt-1 " style="text-decoration: none; color: #0f57f3;" href="#">HomeWiz Plastic Cutting Chopping Board with Handle for Vegetable, Fruits, Cheese ...</a>       
+             <div class="rating">
+              <span class="fa fa-star checked"></span>
+              <span class="fa fa-star checked"></span>
+              <span class="fa fa-star checked"></span>
+              <span class="fa fa-star"></span>
+              <span class="fa fa-star"></span>
+             </div>
+             <div class="offer">Ends in: <in:P id="time2"></in:P></div>
+             <div class="rate d-flex" style="height: 30px;">
+              <p class="off mt-1">-76% </p>
+              <p class=" ms-2 mt-1 price">₹168</p>
+            </div>
+            <p class="price2">List Price: <strike>₹699</strike></p>
+
+            </div>
+        </div>
+      </div>
+
+
+
+      <div class="col   m-2"  style="width: 12rem;  background-color: white;">
+        <div class="card border-0 m-1 rounded-0" style="width: 13rem; background-color: white;">
+         <img src="img52.jpg" height="165px" style="object-fit: contain;" alt="">
+         <div class="card-body text-start">
+          <a class="card-text mt-1 " style="text-decoration: none; color: #0f57f3;" href="#">Boldfit Water Bottles Stainless Steel Water Bottle 1 Litre Steel Water Bottles ...</a>       
+          <div class="rating">
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+          </div>
+          <div class="offer">Ends in: <in:P id="time3"></in:P></div>
+          <div class="rate d-flex" style="height: 30px;">
+            <p class="off mt-1">-76% </p>
+            <p class=" ms-2 mt-1 price">₹168</p>
+          </div>
+          <p class="price2">List Price: <strike>₹699</strike></p>
+
+         </div>
+        </div>
+      </div>
+
+      <div class="col  m-2"  style="width: 12rem;  background-color: white;">
+        <div class="card border-0 m-1 rounded-0" style="width: 13rem;  background-color: white;">
+         <img src="img31.jpg" height="165px" style="object-fit: contain;" alt="">
+         <div class="card-body text-start">
+          <a class="card-text mt-1 text-primary" style="text-decoration: none; color: #0f57f3;" href="#">MILTON Shine 1000 Stainless Steel Water Bottle, 900 ml water bottles, ...</a>
+          <div class="rating">
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star "></span>
+          </div>  
+          <div class="offer">Ends in: <in:P id="time4"></in:P></div>
+          <div class="rate d-flex" style="height: 30px;">
+            <p class="off mt-1">-76% </p>
+            <p class=" ms-2 mt-1 price">₹168</p>
+          </div>
+          <p class="price2">List Price: <strike>₹699</strike></p>
+
+         </div>
+        </div>
+      </div>
+
+      <div class="col  m-2"  style="width: 12rem; background-color: white;">
+        <div class="card border-0 m-1 rounded-0" style="width: 13rem;  background-color: white;">
+         <img src="img32.jpg" height="165px" style="object-fit: contain;" alt="">
+         <div class="card-body text-start">
+          <a class="card-text mt-1 text-primary" style="text-decoration: none; color: #0f57f3;" href="#">CASPIAN /// Hike Stainless Steel Customize Sipper Water Bottle ...</a>  
+          <div class="rating">
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star checked"></span>
+            <span class="fa fa-star"></span>
+          </div>
+          <div class="offer">Ends in: <in:P id="time5"></in:P></div>
+          <div class="rate d-flex" style="height: 30px;">
+            <p class="off mt-1">-76% </p>
+            <p class=" ms-2 mt-1 price">₹168</p>
+          </div>
+          <p class="price2">List Price: <strike>₹699</strike></p>
+
+        </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class=" container-fluid mt-5 " style="background-color: #232f3e; height: 470px;"><br><br>
+   <div class="foter container ">
+     <div class="row ">
+       <div class="col  text-start">
+         <ul class="footer_list ">
+          <h6 class="footer_head ">Get to Know Us</h6>
+
+          <li><a class="footer_txt " href="#">About Amazon</a></li>
+          <li><a class="footer_txt" href="#">Careers</a></li>
+          <li><a class="footer_txt" href="#">Press Releases</a></li>
+          <li><a class="footer_txt" href="#">Aamazon Science</a></li>
+
+         </ul>
+
+       </div>
+
+       <div class="col ">
+       
+        <ul class="footer_list">
+          <h6 class="footer_head ">Connect with Us</h6>
+          <li><a class="footer_txt " href="#">Facebook</a></li>
+          <li><a class="footer_txt" href="#">Twitter</a></li>
+          <li><a class="footer_txt" href="#">Instagram</a></li>
+
+         </ul>
+       </div>
+
+       <div class="col">
+        <ul class="footer_list">
+          <h6 class="footer_head ">Make Money with Us</h6>
+          <li><a class="footer_txt " href="#">Sell on Amazon</a></li>
+          <li><a class="footer_txt" href="#">Sell under Amazon Accelerator</a></li>
+          <li><a class="footer_txt" href="#">Protect and Build Your Brand</a></li>
+          <li><a class="footer_txt" href="#">Amzon Global Selling</a></li>
+          <li><a class="footer_txt" href="#">Supply to Amazon</a></li>
+          <li><a class="footer_txt" href="#">Become an Affiliate</a></li>
+          <li><a class="footer_txt" href="#">Fulfillment by Amazon</a></li>
+          <li><a class="footer_txt" href="#">Advertise Your Products</a></li>
+          <li><a class="footer_txt" href="#">Amazon Pay on Merchants</a></li>
+
+         </ul>
+       </div>
+
+       <div class="col ">
+        <ul class="footer_list">
+          <h6 class="footer_head">Let Us Help You</h6>
+          <li><a class="footer_txt " href="#">Your Account</a></li>
+          <li><a class="footer_txt" href="#">Returns Centre</a></li>
+          <li><a class="footer_txt" href="#">Recals and Poducts Safety Alert</a></li>
+          <li><a class="footer_txt " href="#">100% Purchase Protection</a> </li>
+          <li><a class="footer_txt" href="#">Amazon App Download</a></li>
+          <li><a class="footer_txt" href="#">Help</a></li>
+
+         </ul>
+       </div>
+     </div>
+
+   </div> <hr style="color: white;">
+    <div class="container  lang d-flex">
+      
+      
+
+       <a class="navbar-brand " href="#"><h3 class="text" style="color: #fff; margin-left:370px;"><b>Amazon</b></h3></a>
+        <select id="inputLanguage" style="width: 180px; background-color: white; color: black; margin-left: 70px;" class="form-select rounded-2">
+          <option selected >Choose Language</option>
+          <option>English-En</option>
+          <option> हिंदी-Hi</option>
+          <option>Marathi-Mr</option>
+        
+          
+        </select>
+
+  </div>
+<h6 class=" Copyright mt-4 text-center text-light
+        ">Copyright ©2024 All rights reserved | This site is made  by <strong class="my" >Shubham Rawat</strong> </h6>
+
+</div>
+</body>
+</html>
+
+<script>
+// Search Bar
+
+$( function() {
+      var productt = [
+        "Phone",
+        "Television",
+        "Washing Machine",
+        "Bottle",
+        "Lunch Box",
+        "Laptop",
+        "Sofa Cover",
+        "AC",
+        "Redmi",
+        "Refrigerator",
+        "Power Bank",
+        "Shaker",
+        "Grinder",
+        "Mouse",
+        "Key Board",
+        "Earbuds",
+        "Headphones",
+        "Samsung",
+        "Realme",
+        "Data Cable"
+        
+      ];
+      $( "#hlww" ).autocomplete({
+        source: productt
+      });
+    } );
+
+
+
+//card Slider
+
+ "use strict";
+
+productScroll();
+
+function productScroll() {
+  let slider = document.getElementById("slider");
+  let next = document.getElementsByClassName("pro-next");
+  let prev = document.getElementsByClassName("pro-prev");
+  let slide = document.getElementById("slide");
+  let item = document.getElementById("slide");
+
+  for (let i = 0; i < next.length; i++) {
+    //refer elements by class name
+
+    let position = 0; //slider postion
+
+    prev[i].addEventListener("click", function() {
+      //click previos button
+      if (position > 0) {
+        //avoid slide left beyond the first item
+        position -= 1;
+        translateX(position); //translate items
+      }
+    });
+
+    next[i].addEventListener("click", function() {
+      if (position >= 0 && position < hiddenItems()) {
+        //avoid slide right beyond the last item
+        position += 1;
+        translateX(position); //translate items
+      }
+    });
+  }
+
+  function hiddenItems() {
+    //get hidden items
+    let items = getCount(item, false);
+    let visibleItems = slider.offsetWidth / 210;
+    return items - Math.ceil(visibleItems);
+  }
+}
+
+
+function translateX(position) {
+  //translate items
+  slide.style.left = position * -110 + "px";
+}
+
+function getCount(parent, getChildrensChildren) {
+  //count no of items
+  let relevantChildren = 0;
+  let children = parent.childNodes.length;
+  for (let i = 0; i < children; i++) {
+    if (parent.childNodes[i].nodeType != 3) {
+      if (getChildrensChildren)
+        relevantChildren += getCount(parent.childNodes[i], true);
+      relevantChildren++;
+    }
+  }
+  return relevantChildren;
+}
+
+//Countdown funcion
+
+var countDownDate = new Date("Jan 27, 2026 , 00:00:00").getTime();
+
+var x =  setInterval(function(){
+  var now = new Date().getTime();
+var distance = countDownDate - now;
+var days = Math.floor(distance / (1000*60*60*24));
+var hour = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+var seconds = Math.floor((distance % (1000*60))/1000);
+
+document.getElementById("time").innerHTML = days + "d " + hour + "h " + minutes + "m " + seconds + "s " ;
+
+if(distance < 0){
+  clearInterval(x);
+  documen.getElementById("time").innerHTML = "Expired";
+}
+
+},1000);
+
+//Countdown funcion
+
+var countDownDate = new Date("Jan 27, 2026 , 00:00:00").getTime();
+
+var x =  setInterval(function(){
+  var now = new Date().getTime();
+var distance = countDownDate - now;
+var days = Math.floor(distance / (1000*60*60*24));
+var hour = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+var seconds = Math.floor((distance % (1000*60))/1000);
+
+document.getElementById("time2").innerHTML = days + "d " + hour + "h " + minutes + "m " + seconds + "s " ;
+
+if(distance < 0){
+  clearInterval(x);
+  documen.getElementById("time2").innerHTML = "Expired";
+}
+
+},1000);
+
+//Countdown funcion
+
+var countDownDate = new Date("Jan 27, 2026 , 00:00:00").getTime();
+
+var x =  setInterval(function(){
+  var now = new Date().getTime();
+var distance = countDownDate - now;
+var days = Math.floor(distance / (1000*60*60*24));
+var hour = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+var seconds = Math.floor((distance % (1000*60))/1000);
+
+document.getElementById("time3").innerHTML = days + "d " + hour + "h " + minutes + "m " + seconds + "s " ;
+
+if(distance < 0){
+  clearInterval(x);
+  documen.getElementById("time3").innerHTML = "Expired";
+}
+
+},1000);
+
+//Countdown funcion
+
+var countDownDate = new Date("Jan 27, 2026 , 00:00:00").getTime();
+
+var x =  setInterval(function(){
+  var now = new Date().getTime();
+var distance = countDownDate - now;
+var days = Math.floor(distance / (1000*60*60*24));
+var hour = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+var seconds = Math.floor((distance % (1000*60))/1000);
+
+document.getElementById("time4").innerHTML = days + "d " + hour + "h " + minutes + "m " + seconds + "s " ;
+
+if(distance < 0){
+  clearInterval(x);
+  documen.getElementById("time4").innerHTML = "Expired";
+}
+
+},1000);
+
+//Countdown funcion
+
+var countDownDate = new Date("Jan 27, 2026 , 00:00:00").getTime();
+
+var x =  setInterval(function(){
+  var now = new Date().getTime();
+var distance = countDownDate - now;
+var days = Math.floor(distance / (1000*60*60*24));
+var hour = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+var seconds = Math.floor((distance % (1000*60))/1000);
+
+document.getElementById("time5").innerHTML = days + "d " + hour + "h " + minutes + "m " + seconds + "s " ;
+
+if(distance < 0){
+  clearInterval(x);
+  documen.getElementById("time5").innerHTML = "Expired";
+}
+
+},1000);
+
+//form
+
+
+
+
+
+</script>
